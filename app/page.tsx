@@ -1,14 +1,20 @@
-import * as React from "react"
-import Link from "next/link"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
+import * as React from "react";
+import Link from "next/link";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 type DashboardStat = {
-  title: string
-  value: string
-  description: string
-  icon: string
-}
+  title: string;
+  value: string;
+  description: string;
+  icon: string;
+};
 
 export default function GymDashboard(): React.JSX.Element {
   const stats: DashboardStat[] = [
@@ -48,7 +54,7 @@ export default function GymDashboard(): React.JSX.Element {
       description: "+18% tháng này",
       icon: "💰",
     },
-  ]
+  ];
 
   return (
     <div className="min-h-screen bg-slate-50 p-6">
@@ -64,9 +70,15 @@ export default function GymDashboard(): React.JSX.Element {
             </p>
           </div>
 
-          <Button asChild className="rounded-2xl px-5 py-2">
-            <Link href="/members">+ Thêm hội viên mới</Link>
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild className="rounded-2xl px-5 py-2">
+              <Link href="/members">+ Thêm hội viên mới</Link>
+            </Button>
+
+            <Button asChild className="rounded-2xl px-5 py-2">
+              <Link href="/trainers">+ Thêm huấn luyện viên mới</Link>
+            </Button>
+          </div>
         </div>
 
         {/* Summary Cards */}
@@ -139,5 +151,5 @@ export default function GymDashboard(): React.JSX.Element {
         </div>
       </div>
     </div>
-  )
+  );
 }
