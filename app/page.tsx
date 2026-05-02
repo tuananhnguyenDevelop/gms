@@ -1,4 +1,5 @@
 import * as React from "react"
+import Link from "next/link"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -63,8 +64,8 @@ export default function GymDashboard(): React.JSX.Element {
             </p>
           </div>
 
-          <Button className="rounded-2xl px-5 py-2">
-            + Thêm hội viên mới
+          <Button asChild className="rounded-2xl px-5 py-2">
+            <Link href="/members">+ Thêm hội viên mới</Link>
           </Button>
         </div>
 
