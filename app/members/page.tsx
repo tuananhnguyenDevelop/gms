@@ -35,7 +35,12 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination"
-import { Plus, Users } from "lucide-react"
+import {
+  Plus,
+  Users,
+  Pencil,
+  Eye,
+} from "lucide-react"
 
 type Member = {
   memberID: number
@@ -44,6 +49,8 @@ type Member = {
   gender: string
   phone: string
   address: string
+  membershipPackage: string
+  expiryDate: string
 }
 
 const initialMembers: Member[] = [
@@ -54,6 +61,8 @@ const initialMembers: Member[] = [
     gender: "Nam",
     phone: "0901234567",
     address: "Quận 1, TP.HCM",
+    membershipPackage: "VIP 12 tháng",
+    expiryDate: "2027-05-10",
   },
   {
     memberID: 2,
@@ -62,14 +71,8 @@ const initialMembers: Member[] = [
     gender: "Nữ",
     phone: "0912345678",
     address: "Thủ Đức, TP.HCM",
-  },
-  {
-    memberID: 3,
-    fullName: "Lê Văn C",
-    dateOfBirth: "2000-03-15",
-    gender: "Nam",
-    phone: "0987654321",
-    address: "Bình Thạnh, TP.HCM",
+    membershipPackage: "Premium 6 tháng",
+    expiryDate: "2026-12-22",
   },
 ]
 
@@ -86,6 +89,8 @@ export default function MemberManagementPage(): React.JSX.Element {
     dateOfBirth: "",
     gender: "",
     address: "",
+    membershipPackage: "",
+    expiryDate: "",
   })
 
   const totalPages = Math.ceil(members.length / ITEMS_PER_PAGE)
@@ -101,7 +106,9 @@ export default function MemberManagementPage(): React.JSX.Element {
       !newMember.phone ||
       !newMember.dateOfBirth ||
       !newMember.gender ||
-      !newMember.address
+      !newMember.address ||
+      !newMember.membershipPackage ||
+      !newMember.expiryDate
     ) {
       return
     }
@@ -119,9 +126,19 @@ export default function MemberManagementPage(): React.JSX.Element {
       dateOfBirth: "",
       gender: "",
       address: "",
+      membershipPackage: "",
+      expiryDate: "",
     })
 
     setOpen(false)
+  }
+
+  const handleEdit = (member: Member): void => {
+    console.log("Edit member:", member)
+  }
+
+  const handleViewDetail = (member: Member): void => {
+    console.log("View detail:", member)
   }
 
   return (
@@ -160,7 +177,6 @@ export default function MemberManagementPage(): React.JSX.Element {
                           fullName: e.target.value,
                         })
                       }
-                      placeholder="Nhập họ tên"
                     />
                   </div>
 
@@ -174,7 +190,6 @@ export default function MemberManagementPage(): React.JSX.Element {
                           phone: e.target.value,
                         })
                       }
-                      placeholder="Nhập số điện thoại"
                     />
                   </div>
 
@@ -222,7 +237,47 @@ export default function MemberManagementPage(): React.JSX.Element {
                           address: e.target.value,
                         })
                       }
-                      placeholder="Nhập địa chỉ"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Gói tập</Label>
+                    <Select
+                      onValueChange={(value) =>
+                        setNewMember({
+                          ...newMember,
+                          membershipPackage: value,
+                        })
+                      }
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Chọn gói tập" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="Basic 1 tháng">
+                          Basic 1 tháng
+                        </SelectItem>
+                        <SelectItem value="Premium 6 tháng">
+                          Premium 6 tháng
+                        </SelectItem>
+                        <SelectItem value="VIP 12 tháng">
+                          VIP 12 tháng
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label>Ngày hết hạn</Label>
+                    <Input
+                      type="date"
+                      value={newMember.expiryDate}
+                      onChange={(e) =>
+                        setNewMember({
+                          ...newMember,
+                          expiryDate: e.target.value,
+                        })
+                      }
                     />
                   </div>
 
@@ -240,10 +295,13 @@ export default function MemberManagementPage(): React.JSX.Element {
                 <TableRow>
                   <TableHead>ID</TableHead>
                   <TableHead>Họ và tên</TableHead>
-                  <TableHead>Số điện thoại</TableHead>
+                  <TableHead>SĐT</TableHead>
                   <TableHead>Ngày sinh</TableHead>
                   <TableHead>Giới tính</TableHead>
                   <TableHead>Địa chỉ</TableHead>
+                  <TableHead>Gói tập</TableHead>
+                  <TableHead>Ngày hết hạn</TableHead>
+                  <TableHead className="text-center">Hành động</TableHead>
                 </TableRow>
               </TableHeader>
 
@@ -256,6 +314,27 @@ export default function MemberManagementPage(): React.JSX.Element {
                     <TableCell>{member.dateOfBirth}</TableCell>
                     <TableCell>{member.gender}</TableCell>
                     <TableCell>{member.address}</TableCell>
+                    <TableCell>{member.membershipPackage}</TableCell>
+                    <TableCell>{member.expiryDate}</TableCell>
+                    <TableCell>
+                      <div className="flex items-center justify-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          onClick={() => handleEdit(member)}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+
+                        <Button
+                          variant="secondary"
+                          size="icon"
+                          onClick={() => handleViewDetail(member)}
+                        >
+                          <Eye className="h-4 w-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
