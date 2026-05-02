@@ -18,8 +18,8 @@ import {
 } from "@/components/ui/field"
 
 const loginSchema = z.object({
-  username: z.string().min(1, "Username is required"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
+  username: z.string().min(1, "Tên đăng nhập là bắt buộc"),
+  password: z.string().min(6, "Mật khẩu phải có ít nhất 6 ký tự"),
 })
 
 type LoginFormValues = z.infer<typeof loginSchema>
@@ -41,24 +41,30 @@ export default function LoginPage(): React.JSX.Element {
       username: "",
       password: "",
     } as LoginFormValues,
+
     validators: {
       onSubmit: loginSchema,
     },
+
     onSubmit: async ({ value }) => {
-      console.log("Login Data:", value)
+      console.log("Dữ liệu đăng nhập:", value)
+
       await new Promise<void>((resolve) => setTimeout(resolve, 1500))
-      alert("Login successful!")
+
+      alert("Đăng nhập thành công!")
     },
   })
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-muted/30 px-4">
       <div className="w-full max-w-md rounded-2xl border bg-background shadow-xl p-8">
-        {/* Header */}
+        {/* Tiêu đề */}
         <div className="mb-8 space-y-2 text-center">
-          <h1 className="text-3xl font-bold tracking-tight">Login</h1>
+          <h1 className="text-3xl font-bold tracking-tight">
+            Đăng nhập
+          </h1>
           <p className="text-sm text-muted-foreground">
-            Enter your username and password
+            Nhập tên đăng nhập và mật khẩu của bạn
           </p>
         </div>
 
@@ -72,22 +78,31 @@ export default function LoginPage(): React.JSX.Element {
         >
           <FieldSet>
             <FieldGroup>
-              {/* Username */}
+              {/* Tên đăng nhập */}
               <form.Field name="username">
                 {(field) => (
                   <Field>
-                    <FieldLabel>Username</FieldLabel>
+                    <FieldLabel>Tên đăng nhập</FieldLabel>
+
                     <FieldContent>
                       <Input
-                        placeholder="Enter username"
+                        placeholder="Nhập tên đăng nhập"
                         value={field.state.value}
                         onBlur={field.handleBlur}
-                        onChange={(e) => field.handleChange(e.target.value)}
+                        onChange={(e) =>
+                          field.handleChange(e.target.value)
+                        }
                       />
-                      <FieldDescription>Your account username</FieldDescription>
+
+                      <FieldDescription>
+                        Tài khoản của bạn
+                      </FieldDescription>
+
                       {field.state.meta.errors.length > 0 && (
                         <FieldError>
-                          {getErrorMessage(field.state.meta.errors[0])}
+                          {getErrorMessage(
+                            field.state.meta.errors[0]
+                          )}
                         </FieldError>
                       )}
                     </FieldContent>
@@ -95,23 +110,37 @@ export default function LoginPage(): React.JSX.Element {
                 )}
               </form.Field>
 
-              {/* Password */}
+              {/* Mật khẩu */}
               <form.Field name="password">
                 {(field) => (
                   <Field>
-                    <FieldLabel>Password</FieldLabel>
+                    <FieldLabel>Mật khẩu</FieldLabel>
+
                     <FieldContent>
                       <div className="relative">
                         <Input
-                          type={showPassword ? "text" : "password"}
-                          placeholder="Enter password"
+                          type={
+                            showPassword
+                              ? "text"
+                              : "password"
+                          }
+                          placeholder="Nhập mật khẩu"
                           value={field.state.value}
                           onBlur={field.handleBlur}
-                          onChange={(e) => field.handleChange(e.target.value)}
+                          onChange={(e) =>
+                            field.handleChange(
+                              e.target.value
+                            )
+                          }
                         />
+
                         <button
                           type="button"
-                          onClick={() => setShowPassword((prev) => !prev)}
+                          onClick={() =>
+                            setShowPassword(
+                              (prev) => !prev
+                            )
+                          }
                           className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground"
                         >
                           {showPassword ? (
@@ -121,10 +150,16 @@ export default function LoginPage(): React.JSX.Element {
                           )}
                         </button>
                       </div>
-                      <FieldDescription>Minimum 6 characters</FieldDescription>
+
+                      <FieldDescription>
+                        Tối thiểu 6 ký tự
+                      </FieldDescription>
+
                       {field.state.meta.errors.length > 0 && (
                         <FieldError>
-                          {getErrorMessage(field.state.meta.errors[0])}
+                          {getErrorMessage(
+                            field.state.meta.errors[0]
+                          )}
                         </FieldError>
                       )}
                     </FieldContent>
@@ -134,8 +169,10 @@ export default function LoginPage(): React.JSX.Element {
             </FieldGroup>
           </FieldSet>
 
-          {/* Submit Button */}
-          <form.Subscribe selector={(state) => state.isSubmitting}>
+          {/* Nút đăng nhập */}
+          <form.Subscribe
+            selector={(state) => state.isSubmitting}
+          >
             {(isSubmitting) => (
               <Button
                 type="submit"
@@ -145,10 +182,10 @@ export default function LoginPage(): React.JSX.Element {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Logging in...
+                    Đang đăng nhập...
                   </>
                 ) : (
-                  "Login"
+                  "Đăng nhập"
                 )}
               </Button>
             )}
