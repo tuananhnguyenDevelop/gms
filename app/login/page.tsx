@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { useRouter } from "next/navigation"
 import { Eye, EyeOff, Loader2 } from "lucide-react"
 import { useForm } from "@tanstack/react-form"
 import { z } from "zod"
@@ -16,7 +17,7 @@ import {
   FieldLabel,
   FieldSet,
 } from "@/components/ui/field"
-
+import { authenticate, setSession } from "@/lib/auth"
 const loginSchema = z.object({
   username: z.string().min(1, "Tên đăng nhập là bắt buộc"),
   password: z.string().min(6, "Mật khẩu phải có ít nhất 6 ký tự"),
@@ -35,6 +36,8 @@ function getErrorMessage(error: unknown): string {
 
 export default function LoginPage(): React.JSX.Element {
   const [showPassword, setShowPassword] = React.useState<boolean>(false)
+  const [loginError, setLoginError] = React.useState<string>("")
+  const router = useRouter()
 
   const form = useForm({
     defaultValues: {
@@ -47,11 +50,17 @@ export default function LoginPage(): React.JSX.Element {
     },
 
     onSubmit: async ({ value }) => {
-      console.log("Dữ liệu đăng nhập:", value)
+      setLoginError("")
+      await new Promise<void>((resolve) => setTimeout(resolve, 600))
 
-      await new Promise<void>((resolve) => setTimeout(resolve, 1500))
+      const user = authenticate(value.username, value.password)
+      if (!user) {
+        setLoginError("Tên đăng nhập hoặc mật khẩu không đúng")
+        return
+      }
 
-      alert("Đăng nhập thành công!")
+      setSession(user)
+      router.push("/")
     },
   })
 
@@ -65,6 +74,10 @@ export default function LoginPage(): React.JSX.Element {
           </h1>
           <p className="text-sm text-muted-foreground">
             Nhập tên đăng nhập và mật khẩu của bạn
+          </p>
+          <p className="text-xs text-muted-foreground">
+            Demo: <code>admin/admin123</code>, <code>member1/123456</code>,{" "}
+            <code>trainer1/123456</code>
           </p>
         </div>
 
@@ -170,6 +183,9 @@ export default function LoginPage(): React.JSX.Element {
           </FieldSet>
 
           {/* Nút đăng nhập */}
+          {loginError && (
+            <p className="text-sm text-red-600 text-center">{loginError}</p>
+          )}
           <form.Subscribe
             selector={(state) => state.isSubmitting}
           >

@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { RoleGuard } from "@/components/role-guard"
 import {
   Dialog,
   DialogContent,
@@ -41,44 +42,19 @@ import {
   Pencil,
   Eye,
 } from "lucide-react"
-
-type Member = {
-  memberID: number
-  fullName: string
-  dateOfBirth: string
-  gender: string
-  phone: string
-  address: string
-  membershipPackage: string
-  expiryDate: string
-}
-
-const initialMembers: Member[] = [
-  {
-    memberID: 1,
-    fullName: "Nguyễn Văn A",
-    dateOfBirth: "1998-05-10",
-    gender: "Nam",
-    phone: "0901234567",
-    address: "Quận 1, TP.HCM",
-    membershipPackage: "VIP 12 tháng",
-    expiryDate: "2027-05-10",
-  },
-  {
-    memberID: 2,
-    fullName: "Trần Thị B",
-    dateOfBirth: "1995-08-22",
-    gender: "Nữ",
-    phone: "0912345678",
-    address: "Thủ Đức, TP.HCM",
-    membershipPackage: "Premium 6 tháng",
-    expiryDate: "2026-12-22",
-  },
-]
+import { initialMembers, type Member } from "@/mock/members"
 
 const ITEMS_PER_PAGE = 5
 
 export default function MemberManagementPage(): React.JSX.Element {
+  return (
+    <RoleGuard allow={["admin"]}>
+      <MemberManagementPageInner />
+    </RoleGuard>
+  )
+}
+
+function MemberManagementPageInner(): React.JSX.Element {
   const [members, setMembers] = React.useState<Member[]>(initialMembers)
   const [currentPage, setCurrentPage] = React.useState<number>(1)
   const [open, setOpen] = React.useState<boolean>(false)

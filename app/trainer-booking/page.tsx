@@ -4,6 +4,7 @@ import { useMemo, useState } from "react"
 import { motion } from "framer-motion"
 import { Search, Phone, Calendar, UserCheck } from "lucide-react"
 
+import { RoleGuard } from "@/components/role-guard"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -23,47 +24,16 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "@/components/ui/pagination"
-
-type Member = {
-  MemberID: number
-  FullName: string
-  Phone: string
-}
-
-type Specialty = {
-  SpecialtyID: number
-  Name: string
-}
-
-type Trainer = {
-  TrainerID: number
-  FullName: string
-  Phone: string
-  SpecialtyID: number
-}
-
-type Package = {
-  PackageID: number
-  PackageName: string
-  Duration: number
-  SpecialtyID: number
-}
-
-type Membership = {
-  MembershipID: number
-  MemberID: number
-  PackageID: number
-  Status: string
-}
-
-type Schedule = {
-  ScheduleID: number
-  MemberID: number
-  TrainerID: number
-  Date: string
-  StartTime: string
-  EndTime: string
-}
+import {
+  initialSchedules,
+  members,
+  memberships,
+  packages,
+  specialties,
+  trainers,
+  type Schedule,
+  type Trainer,
+} from "@/mock/booking"
 
 type Booking = {
   memberName: string
@@ -74,102 +44,6 @@ type Booking = {
   startTime: string
   endTime: string
 }
-
-const members: Member[] = [
-  {
-    MemberID: 1,
-    FullName: "Nguyen Van A",
-    Phone: "0901234567",
-  },
-  {
-    MemberID: 2,
-    FullName: "Tran Thi B",
-    Phone: "0912345678",
-  },
-]
-
-const specialties: Specialty[] = [
-  {
-    SpecialtyID: 1,
-    Name: "PT Gym",
-  },
-  {
-    SpecialtyID: 2,
-    Name: "Yoga",
-  },
-  {
-    SpecialtyID: 3,
-    Name: "Boxing",
-  },
-]
-
-const trainers: Trainer[] = [
-  {
-    TrainerID: 1,
-    FullName: "Trainer Minh",
-    Phone: "0988111222",
-    SpecialtyID: 1,
-  },
-  {
-    TrainerID: 2,
-    FullName: "Trainer Lan",
-    Phone: "0977222333",
-    SpecialtyID: 2,
-  },
-  {
-    TrainerID: 3,
-    FullName: "Trainer Khoa",
-    Phone: "0966333444",
-    SpecialtyID: 1,
-  },
-]
-
-const packages: Package[] = [
-  {
-    PackageID: 1,
-    PackageName: "PT Gym 60 phút",
-    Duration: 60,
-    SpecialtyID: 1,
-  },
-  {
-    PackageID: 2,
-    PackageName: "Yoga 90 phút",
-    Duration: 90,
-    SpecialtyID: 2,
-  },
-  {
-    PackageID: 3,
-    PackageName: "Boxing 45 phút",
-    Duration: 45,
-    SpecialtyID: 3,
-  },
-]
-
-const memberships: Membership[] = [
-  {
-    MembershipID: 1,
-    MemberID: 1,
-    PackageID: 1,
-    Status: "Active",
-  },
-  {
-    MembershipID: 2,
-    MemberID: 2,
-    PackageID: 2,
-    Status: "Active",
-  },
-]
-
-const initialSchedules: Schedule[] = [
-  {
-    ScheduleID: 1,
-    MemberID: 999,
-    TrainerID: 1,
-    Date: "2026-05-10",
-    StartTime: "08:00",
-    EndTime: "09:00",
-  },
-]
 
 function timeToMinutes(time: string) {
   const [hours, minutes] = time.split(":").map(Number)
@@ -210,6 +84,14 @@ function isTrainerAvailable(
 }
 
 export default function BookingPage() {
+  return (
+    <RoleGuard allow={["admin"]}>
+      <BookingPageInner />
+    </RoleGuard>
+  )
+}
+
+function BookingPageInner() {
   const [phone, setPhone] = useState("")
   const [specialtyId, setSpecialtyId] = useState("")
   const [date, setDate] = useState("")

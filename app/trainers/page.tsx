@@ -1,6 +1,7 @@
 "use client"
 
 import * as React from "react"
+import { RoleGuard } from "@/components/role-guard"
 import {
   Dialog,
   DialogContent,
@@ -36,49 +37,23 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination"
 import { Plus, Dumbbell, Pencil, Eye } from "lucide-react"
-
-type Trainer = {
-  trainerID: number
-  fullName: string
-  phone: string
-  email: string
-  specialty: string
-  createdDate: string
-  updatedDate: string
-}
-
-const specialtyOptions: string[] = [
-  "Gym",
-  "Yoga",
-  "Cardio",
-  "Zumba",
-  "Bodybuilding",
-]
-
-const initialTrainers: Trainer[] = [
-  {
-    trainerID: 1,
-    fullName: "Nguyễn Minh HLV",
-    phone: "0901112233",
-    email: "trainer1@gym.com",
-    specialty: "Gym",
-    createdDate: "2026-01-10",
-    updatedDate: "2026-05-01",
-  },
-  {
-    trainerID: 2,
-    fullName: "Trần Quốc Coach",
-    phone: "0911222333",
-    email: "trainer2@gym.com",
-    specialty: "Yoga",
-    createdDate: "2026-02-15",
-    updatedDate: "2026-05-01",
-  },
-]
+import {
+  initialTrainers,
+  specialtyOptions,
+  type Trainer,
+} from "@/mock/trainers"
 
 const ITEMS_PER_PAGE = 5
 
 export default function TrainerManagementPage(): React.JSX.Element {
+  return (
+    <RoleGuard allow={["admin"]}>
+      <TrainerManagementPageInner />
+    </RoleGuard>
+  )
+}
+
+function TrainerManagementPageInner(): React.JSX.Element {
   const [trainers, setTrainers] = React.useState<Trainer[]>(initialTrainers)
   const [currentPage, setCurrentPage] = React.useState<number>(1)
   const [open, setOpen] = React.useState<boolean>(false)
