@@ -78,6 +78,10 @@ export default function GymDashboard(): React.JSX.Element {
             <Button asChild className="rounded-2xl px-5 py-2">
               <Link href="/trainers">+ Thêm huấn luyện viên mới</Link>
             </Button>
+
+            <Button asChild className="rounded-2xl px-5 py-2">
+              <Link href="/trainer-booking">+ Đặt lịch huấn luyện viên</Link>
+            </Button>
           </div>
         </div>
 
